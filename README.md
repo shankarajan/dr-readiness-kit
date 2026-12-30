@@ -30,18 +30,11 @@ The first finding is the kind that plans often hide: the portal promises recover
 
 ![Workflow from production systems, through replication and testing, to proof of recovery](docs/architecture.svg)
 
-The replication products in white tiles move your data. This kit covers the part they leave to you: runbooks, tests and evidence.
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fdr-readiness-kit%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fdr-readiness-kit%2Fmain%2Fdocs%2Fworkflow.drawio)
 
-```mermaid
-flowchart LR
-    T[Set tiers<br/>RTO and RPO] --> R[Write runbooks]
-    R --> X[Tabletop exercise]
-    X --> F[Failover test]
-    F --> C[Check results]
-    C -- Gaps --> R
-    C -- Targets met --> N[Schedule next test]
-    N --> F
-```
+The replication products move your data. This kit covers the part they leave to you: runbooks, tests and evidence.
+
+![The recovery test cycle, as a flowchart](docs/workflow.svg)
 
 - **RTO**, recovery time objective: how long a service may take to come back
 - **RPO**, recovery point objective: how much recent data the business can afford to lose
@@ -152,7 +145,7 @@ Replication protects against losing a site. It does not protect against deletion
 ```text
 dr-readiness-kit/
 ├── .github/workflows/tests.yml  runs the tests on every change
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 ├── dr_check/
 │   ├── checks.py                the rules and recovery order
 │   └── __main__.py              the command line
@@ -179,4 +172,4 @@ Issues and pull requests are welcome. Please leave out real service names, crede
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.

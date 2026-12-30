@@ -1,0 +1,25 @@
+{
+  "tiers": {
+    "critical": { "rto_minutes": 60, "rpo_minutes": 15, "test_every_days": 180 },
+    "standard": { "rto_minutes": 480, "rpo_minutes": 240, "test_every_days": 365 }
+  },
+  "services": {
+    "identity": {
+      "tier": "critical",
+      "owner": "identity-team",
+      "last_test": { "date": "2026-10-01", "rto_minutes": 35, "rpo_minutes": 5 }
+    },
+    "database": {
+      "tier": "standard",
+      "owner": "data-team",
+      "depends_on": ["identity"],
+      "last_test": { "date": "2026-09-15", "rto_minutes": 90, "rpo_minutes": 10 }
+    },
+    "customer-portal": {
+      "tier": "critical",
+      "owner": "web-team",
+      "depends_on": ["identity", "database"],
+      "last_test": { "date": "2026-03-01", "rto_minutes": 75, "rpo_minutes": 10 }
+    }
+  }
+}

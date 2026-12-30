@@ -6,7 +6,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from .checks import InventoryError, check, recovery_order
+from .checks import check, recovery_order
 
 
 def main(argv: list[str] | None = None) -> int:
